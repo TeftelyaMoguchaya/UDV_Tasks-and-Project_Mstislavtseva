@@ -1,0 +1,8 @@
+ProjectPath=/Users/kristinamstislavtseva/Desktop/udv_anketa/SurveyApp/MauiApp1.csproj
+TargetFramework=net11.0-ios
+Configuration=Debug
+_MLaunchPath=/usr/local/share/dotnet/packs/Microsoft.iOS.Sdk.net11.0_27.3/27.3.11109/tools/bin/mlaunch
+RuntimeIdentifier=iossimulator-arm64
+MauiWorkloadVersion=11.0.0
+DebugSymbols=true
+MauiXamlHotReload=SourceGen

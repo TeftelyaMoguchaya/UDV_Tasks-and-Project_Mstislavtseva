@@ -1,0 +1,7 @@
+ProjectPath=/Users/kristinamstislavtseva/Desktop/udv_anketa/SurveyApp/MauiApp1.csproj
+TargetFramework=net11.0-maccatalyst
+Configuration=Debug
+RuntimeIdentifier=maccatalyst-arm64
+MauiWorkloadVersion=11.0.0
+DebugSymbols=true
+MauiXamlHotReload=SourceGen

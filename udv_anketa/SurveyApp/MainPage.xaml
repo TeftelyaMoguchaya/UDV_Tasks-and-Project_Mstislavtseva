@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SurveyApp.MainPage"
+             Title="Анкета">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+
+            <Image Source="dotnet_bot.png"
+                   Aspect="AspectFit"
+                   HeightRequest="80" />
+
+            <Label Text="Анкета о свободном времени"
+                   FontSize="24" FontAttributes="Bold"
+                   Margin="0,0,0,10" />
+
+            <Entry x:Name="NameEntry"
+                   Placeholder="Ваше имя *"
+                   Keyboard="Text" MaxLength="50" />
+
+            <Entry x:Name="AgeEntry"
+                   Placeholder="Ваш возраст *"
+                   Keyboard="Numeric" MaxLength="3" />
+
+            <Picker x:Name="SeasonPicker" Title="Любимое время года">
+                <Picker.Items>
+                    <x:String>Зима</x:String>
+                    <x:String>Весна</x:String>
+                    <x:String>Лето</x:String>
+                    <x:String>Осень</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Label Text="Где вы любите отдыхать?"
+                   FontSize="16" FontAttributes="Bold" />
+
+            <RadioButton x:Name="HomeRadio" Content="Дома"
+                         GroupName="Rest" Value="Дома" IsChecked="True" />
+            <RadioButton x:Name="ParkRadio" Content="На природе"
+                         GroupName="Rest" Value="На природе" />
+            <RadioButton x:Name="TravelRadio" Content="В путешествиях"
+                         GroupName="Rest" Value="В путешествиях" />
+
+            <Label Text="Ваши увлечения"
+                   FontSize="16" FontAttributes="Bold" />
+
+            <HorizontalStackLayout Spacing="8">
+                <CheckBox x:Name="MusicCheck" IsChecked="False" Color="Blue" />
+                <Label Text="Музыка" FontSize="16" FontAttributes="None"
+                       VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout Spacing="8">
+                <CheckBox x:Name="MovieCheck" IsChecked="False" Color="Blue" />
+                <Label Text="Фильмы" FontSize="16" FontAttributes="None"
+                       VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <Label Text="Дата заполнения анкеты"
+                   FontSize="16" FontAttributes="Bold" />
+
+            <DatePicker x:Name="SurveyDate"
+                        Format="dd.MM.yyyy"
+                        Date="12/20/2026"
+                        MinimumDate="01/01/2020"
+                        MaximumDate="12/31/2035" />
+
+            <Stepper x:Name="HoursStepper"
+                     Minimum="0" Maximum="12" Value="2" Increment="1" />
+
+            <Label Text="{Binding Source={x:Reference HoursStepper},
+                                  Path=Value, Mode=OneWay,
+                                  StringFormat='Свободных часов в день: {0:0}'}"
+                   FontSize="16" FontAttributes="None" />
+
+            <HorizontalStackLayout Spacing="10">
+                <Switch x:Name="CommentSwitch"
+                        IsToggled="False" OnColor="Blue" />
+                <Label Text="Добавить комментарий"
+                       FontSize="16" FontAttributes="None"
+                       VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <Editor x:Name="CommentEditor"
+                    Placeholder="Ваш комментарий"
+                    AutoSize="TextChanges" MaxLength="200"
+                    IsVisible="{Binding Source={x:Reference CommentSwitch},
+                                        Path=IsToggled, Mode=OneWay}" />
+
+            <Grid RowDefinitions="Auto" ColumnDefinitions="*,*"
+                  ColumnSpacing="10" Margin="0,10,0,0">
+
+                <Button Grid.Row="0" Grid.Column="0"
+                        Text="Показать результат"
+                        Clicked="OnShowResultClicked" />
+
+                <Button Grid.Row="0" Grid.Column="1"
+                        Text="Очистить"
+                        Clicked="OnClearClicked" />
+            </Grid>
+
+            <Label x:Name="ResultLabel" Text=""
+                   FontSize="16" FontAttributes="None"
+                   IsVisible="False" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
