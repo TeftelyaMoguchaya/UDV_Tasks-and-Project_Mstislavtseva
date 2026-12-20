@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp2.Controls.IllustratedMessage"
+             x:Name="Root"
+             VerticalOptions="Fill">
+    <VerticalStackLayout VerticalOptions="Center" Padding="28,0" Spacing="8" Margin="0,-24,0,0">
+        <Label Text="{Binding Message, Source={x:Reference Root}}"
+               TextColor="{StaticResource Ink}"
+               FontSize="16"
+               HorizontalTextAlignment="Center"
+               HorizontalOptions="Center" />
+        <Image Source="dog_sit" HeightRequest="280" Aspect="AspectFit" />
+        <Button Text="Повторить"
+                Style="{StaticResource PrimaryButton}"
+                HorizontalOptions="Center"
+                WidthRequest="200"
+                Margin="0,8,0,0"
+                IsVisible="{Binding ShowRetry, Source={x:Reference Root}}"
+                Clicked="OnRetryClicked" />
+        <Label Text="{Binding Hint, Source={x:Reference Root}}"
+               TextColor="{StaticResource Muted}"
+               FontSize="13"
+               HorizontalTextAlignment="Center"
+               IsVisible="{Binding Hint, Source={x:Reference Root}, Converter={StaticResource NotEmpty}}" />
+    </VerticalStackLayout>
+</ContentView>
